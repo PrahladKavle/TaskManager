@@ -1,38 +1,216 @@
-.App {
-  text-align: center;
+/* Base Layout */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1e1e2f;
+  color: white;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app-container {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background-color: #2d2d44;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+
+.header-actions button {
+  background-color: #00bfa5;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
   color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.header-actions button:hover {
+  background-color: #00a08f;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+
+.add-icon {
+  font-size: 1.2rem;
+}
+
+/* Main */
+.app-main {
+  display: flex;
+  flex: 1;
+  padding: 2rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.task-list-section {
+  flex: 1;
+  min-width: 300px;
+  overflow-y: auto;
+}
+
+/* PostTasks */
+.task-ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.task-ul:empty::before {
+  content: "No tasks found.";
+  color: #ccc;
+  display: block;
+  text-align: center;
+  padding: 2rem;
+}
+
+.task-item {
+  background-color: #2f2f44;
+  border-left: 4px solid #00bfa5;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-info h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.task-info p {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+  color: #bbbbcc;
+}
+
+.task-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.edit-btn {
+  background-color: #2196f3;
+}
+
+.edit-btn:hover {
+  background-color: #1976d2;
+}
+
+.delete-btn {
+  background-color: #f44336;
+}
+
+.delete-btn:hover {
+  background-color: #c62828;
+}
+
+/* TaskForm */
+.task-form-section {
+  width: 100%;
+  max-width: 400px;
+  background-color: #2a2a3d;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+.task-form-section h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.task-form-section input,
+.task-form-section textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #3a3a5a;
+  color: white;
+  font-size: 1rem;
+}
+
+.task-form-section input:focus,
+.task-form-section textarea:focus,
+button:focus {
+  outline: 2px solid #00bfa5;
+  outline-offset: 2px;
+}
+
+/* Buttons inside form */
+.task-form-section button[type="submit"] {
+  background-color: #009688;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.cancel-btn {
+  background-color: #777;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cancel-btn:hover {
+  background-color: #5c5c5c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app-main {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+
+  .task-form-section {
+    width: 100%;
   }
 }
